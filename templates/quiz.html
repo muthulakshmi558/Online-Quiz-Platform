@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Quiz</h2>
+<form method="POST">
+    {% for q in questions %}
+        <div class="mb-3">
+            <strong>{{ q.q }}</strong><br>
+            {% for option in q.options %}
+                <input type="radio" name="q{{ loop.index0 }}" value="{{ option }}" required> {{ option }}<br>
+            {% endfor %}
+        </div>
+    {% endfor %}
+    <button class="btn btn-success">Submit</button>
+</form>
+{% endblock %}

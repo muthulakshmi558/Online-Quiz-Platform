@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Welcome {{ current_user.username }}</h2>
+<a href="{{ url_for('quiz') }}" class="btn btn-primary mb-3">Take Quiz</a>
+
+<h4>Your Scores</h4>
+<ul class="list-group">
+    {% for score in scores %}
+    <li class="list-group-item">Score: {{ score.score }}</li>
+    {% else %}
+    <li class="list-group-item">No scores yet. Take a quiz!</li>
+    {% endfor %}
+</ul>
+{% endblock %}
